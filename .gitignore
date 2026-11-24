@@ -1,0 +1,6 @@
+# raw Amazon review dumps (about 160 MB), download them into data/Dataset/ to rebuild the subset
+data/Dataset/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+~$*
