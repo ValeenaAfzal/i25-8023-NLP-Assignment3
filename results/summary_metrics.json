@@ -1,0 +1,116 @@
+{
+  "encoder_test": {
+    "loss": 0.9302622079849243,
+    "loss_sent": 0.7672972679138184,
+    "loss_cat": 0.32592982053756714,
+    "sent_acc": 0.7190740740740741,
+    "sent_f1": 0.6854449673725246,
+    "cat_acc": 0.9351851851851852,
+    "cat_f1": 0.935138402919922
+  },
+  "encoder_config": {
+    "d_model": 128,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 256,
+    "dropout": 0.1,
+    "lr": 0.0005,
+    "batch_size": 64,
+    "max_len": 256,
+    "lambda_cat": 0.5
+  },
+  "decoder_config": {
+    "d_model": 192,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 768,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "batch_size": 32
+  },
+  "retrieval_k3": {
+    "random": {
+      "k": 3,
+      "sent_P@k": 0.3659,
+      "cat_P@k": 0.3341,
+      "star_dist": 1.6024,
+      "knn_acc": 0.3861,
+      "diversity": 0.9574000239372253,
+      "distinct_words": 0.8357
+    },
+    "TF-IDF + cosine": {
+      "k": 3,
+      "sent_P@k": 0.4805,
+      "cat_P@k": 0.831,
+      "star_dist": 1.2478,
+      "knn_acc": 0.5261,
+      "diversity": 0.48249998688697815,
+      "distinct_words": 0.7701
+    },
+    "encoder + dot product": {
+      "k": 3,
+      "sent_P@k": 0.7058,
+      "cat_P@k": 0.928,
+      "star_dist": 0.7586,
+      "knn_acc": 0.722,
+      "diversity": 0.0066999997943639755,
+      "distinct_words": 0.8066
+    },
+    "encoder + euclidean": {
+      "k": 3,
+      "sent_P@k": 0.6863,
+      "cat_P@k": 0.9214,
+      "star_dist": 0.7552,
+      "knn_acc": 0.7069,
+      "diversity": 0.0066999997943639755,
+      "distinct_words": 0.8095
+    },
+    "encoder + cosine": {
+      "k": 3,
+      "sent_P@k": 0.6855,
+      "cat_P@k": 0.9212,
+      "star_dist": 0.7562,
+      "knn_acc": 0.7056,
+      "diversity": 0.006599999964237213,
+      "distinct_words": 0.8097
+    }
+  },
+  "rag_ablation": {
+    "RAG (top-3 retrieved)": {
+      "test_ppl": 1.2366,
+      "ppl_sentence1": 1.2354,
+      "ppl_sentence2": 1.2381,
+      "rouge_l": 0.9346,
+      "label_consistent": 0.999,
+      "review_grounding": 0.7569,
+      "agreement_acc": 0.982,
+      "neighbour_grounding": 0.7602,
+      "length": 43.411,
+      "distinct_2": 0.0151
+    },
+    "no retrieval": {
+      "test_ppl": 1.2775,
+      "ppl_sentence1": 1.1541,
+      "ppl_sentence2": 1.443,
+      "rouge_l": 0.8924,
+      "label_consistent": 1.0,
+      "review_grounding": 0.8128,
+      "agreement_acc": 0.599,
+      "neighbour_grounding": 0.4077,
+      "length": 43.581,
+      "distinct_2": 0.0155
+    },
+    "RAG + random neighbours": {
+      "test_ppl": 1.6284,
+      "ppl_sentence1": 1.2361,
+      "ppl_sentence2": 2.2664,
+      "rouge_l": 0.8192,
+      "label_consistent": 0.998,
+      "review_grounding": 0.7606,
+      "agreement_acc": 0.189,
+      "neighbour_grounding": 0.3283,
+      "length": 42.563,
+      "distinct_2": 0.0153
+    }
+  }
+}
