@@ -51,6 +51,7 @@ Run it from the repository folder. `data/amazon_subset.csv` is already in the re
 to rebuild the subset from scratch. In that case put `beauty.json.gz`, `cellphones.json.gz` and `sports.json.gz`
 (5-core files from https://nijianmo.github.io/amazon/index.html) in `data/Dataset/` and delete the csv.
 
-Everything runs on CPU. A full run on my laptop took RUNTIME, most of it in the two hyperparameter searches.
+Everything runs on CPU. A full run on my laptop (8 CPU threads) took 3 h 45 min: about an hour each for the encoder and decoder searches
+and 1.5 hours for the two final decoders.
 Setting the environment variable `A3_QUICK=1` runs every stage on a small slice in a few minutes (only for checking
 that the code runs, the numbers are meaningless).
